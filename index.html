@@ -1,25 +1,40 @@
+---
+---
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-	<title>Adithya A Rao | Spanning Trees</title>
-	<link rel="stylesheet" type="text/css" href="assets/main.css">
-	<script type="text/javascript" src="http://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
-	</script> <script type="text/x-mathjax-config">
-		MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
-	</script>
-	
+{% include head.html %}
+    <title>Spanning Tree Gauge Fixing · Adithya A Rao</title>
+    <link rel="stylesheet" href="/css/post.css">
+    <link rel="stylesheet" href="assets/main.css">
+    <!-- KaTeX for the maths, pinned to one version -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            renderMathInElement(document.querySelector("main"), {
+                delimiters: [
+                    { left: "$$", right: "$$", display: true },
+                    { left: "$", right: "$", display: false },
+                    { left: "\\(", right: "\\)", display: false }
+                ]
+            });
+        });
+    </script>
 </head>
-<body>
-	<div id="main-cont">
-		
-		<center id="desc">
-			<h1>Spanning Tree Gauge Fixing</h1>
-			<div id="content">
-				A lattice gauge theory is a formulation of quantum field theory in which spacetime is discretized into a grid, or a lattice, allowing gauge fields and particles to interact at discrete points. In this setup, continuous space and time is replaced by a finite set of points connected by links. The particles live on the lattice sites, and the gauge fields that mediate the interaction between the particles reside on the links between the lattice sites. <br><br>
+<body class="sub-page post-page">
+<div class="page">
+
+    <header class="sub-header">
+        <p class="back"><a href="/blog">← Blog</a></p>
+        <h1>Spanning Tree Gauge Fixing</h1>
+    </header>
+
+    <main>
+A lattice gauge theory is a formulation of quantum field theory in which spacetime is discretized into a grid, or a lattice, allowing gauge fields and particles to interact at discrete points. In this setup, continuous space and time is replaced by a finite set of points connected by links. The particles live on the lattice sites, and the gauge fields that mediate the interaction between the particles reside on the links between the lattice sites. <br><br>
 				Gauge field theories are characterized by 'local gauge invariance', which, in non-technical terms, mean that we can change the gauge fields values on individual links in certain ways without changing the overall physics. This is due to the fact that the physical content of the theory only depends on the value of the plaquette and not the individual links, therefore if we modify the link values while keeping the plaquettes same, it will not alter the physics. Here, plaquettes refer to the smallest closed loops on the lattice, formed by four links that make a square, as shown below
-				<center><img src="assets/plaquette.png" alt="plaquette" width="400"></center>
+				<figure><img src="assets/plaquette.png" alt="plaquette" width="400"></figure>
 				A local gauge transformation therefore refers to modifying the links such that every plaquette value is unchanged. <br><br>
 				Observables on the lattice are simply given by certain products of links, and therefore can be represented by paths on the lattice. Physically relevant observables are usually made of continuous paths. <br>
 				A local gauge transformation will not change an observable if the path of the observable forms a closed loop. 
@@ -29,22 +44,24 @@
 				Spanning tree gauge fixing is one of the gauge fixing techniques that can be used to fix the gauge. A spanning tree is a subset of the links of the lattice such that it continuously connects all the sites of the lattice, i.e, you can start from any site on the lattice and reach any other site py tracing through the spanning tree without breaking the path anywhere. Another condition for the subset to qualify as a spanning tree is that it should have no loops at all. One can fix the gauge by choosing a spanning tree and modifying the links such that the links in the spanning tree are set to $\mathbb{I}$ (identity). <br><br>
 
 				
-				<div id="sandbox-describe">
+				<div class="sandbox-note">
 					Below is the visualization of an algorithm to generate a random spanning tree gauge fixing on the lattice. The gauge theory in consideration is a $U(1)$ theory, meaning every link has a complex number value. The lattice has periodic  boundary conditions, meaning that the last element of a row (column) is the same as the first element in the same row (column). <br><br>
 					'Run' generates the tree, 'Pause' pauses the generation, 'Reset' resets the lattice to a random unfixed state, and 'Re-initialize' redraws the lattice in case of a changed number of rows. You can see that in each step how the link values change, but the plaquette values (in bold) remain the same.
 				</div>
 
-				<center id="sandbox">
+				<section class="sandbox" id="sandbox">
 					<h2>Sandbox</h2>
-					<div id="sandbox-cont">
+					<div class="sandbox-cont single">
 						<div id="sb-left">
 							<div id="board" class="board"></div>
-							<label for="myCheckbox">Show Link Values</label><input type="checkbox" id="linkCheckbox" checked>
-							<label for="myCheckbox">Show Plaquette Values</label><input type="checkbox" id="plaqCheckbox" checked>
+							<div class="control-row">
+								<label><input type="checkbox" id="linkCheckbox" checked> Show link values</label>
+								<label><input type="checkbox" id="plaqCheckbox" checked> Show plaquette values</label>
+							</div>
 							<div id="controls" class="controls">
 								<div id="init">
 									<label for="number">Number of rows</label>
-									<input type="number" id="number" value="6" max="10"></input>
+									<input type="number" id="number" value="6" max="10">
 									<button onclick="initialize()">Re-initialize</button>
 									<button onclick="clearBoard()">Reset Lattice</button>
 								</div>
@@ -56,10 +73,8 @@
 							</div>
 						</div>
 					</div>
-				</center>
-			</div>
+				</section>
 			<h2>Mathematical details</h2>
-			<div id="content">
 				Mathematically, a lattice (pure) gauge theory is simply a lattice with group elements distributed over the links $L((i_1, j_1), (i_2, j_2)) \equiv L((i_2, j_2), (i_1, j_1))^{-1}$ connecting two neighboring sites $(i_1, j_1)~\&~(i_2, j_2)$. For the time being, you can simply consider a group to be a set of matrices satisfying some specific properties. In the above algorithm, we have considered the $U(1)$ group elements which are simply complex numbers $a+ib$ with unit modulus, i.e. $a^2 + b^2 = 1$<br><br>
 				The physics of the system depends on the plaquette values, where a plaquette is defined as the product
 				$$
@@ -81,9 +96,11 @@
 					<li>This modification of the gauge element at the newly added sites should also alter the values of the links connected to them. Do this transformation.<br> Once this is done, we have absorbed the information of the group element on the site into the link variables. Therefore, reset the group element at the site to $1 + i0$ </li>
 					<li>Repeat the same, every time looking for the (unfixed) neighbors of all the added elements and randomly selecting a few.</li>
 				</ol>
-			</div>
-		</center>
-	</div>
+    </main>
+
+{% include footer.html %}
+
+</div>
+<script src="assets/main.js"></script>
 </body>
-<script type="text/javascript" src="assets/main.js"></script>
 </html>
