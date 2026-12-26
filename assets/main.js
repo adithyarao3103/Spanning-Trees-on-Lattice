@@ -310,7 +310,6 @@ function stop(){
 
 
 
+// On phones start with a smaller lattice, so that all of it fits on the screen.
+if (window.innerWidth <= 560) document.getElementById("number").value = 4;
 initialize();
-
-
-

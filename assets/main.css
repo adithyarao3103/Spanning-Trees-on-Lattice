@@ -36,8 +36,9 @@
 .tile > .top { left: 0; top: 0; width: 100%; height: 20%; }
 .tile > .center { right: 0; bottom: 0; width: 80%; height: 80%; }
 
-/* The lattice is too dense to read below this width, so it scrolls sideways instead of shrinking. */
+/* Phones: a lattice of up to 4 rows fits; a larger one scrolls sideways instead of shrinking. */
 @media (max-width: 560px) {
     .sandbox-cont.single { overflow-x: auto; }
-    .board { width: 30rem; }
+    .board { width: max(100%, calc(var(--x) * 4.1rem)); }
+    .board > .tile { border-width: 4px; font-size: 0.5rem; }
 }
