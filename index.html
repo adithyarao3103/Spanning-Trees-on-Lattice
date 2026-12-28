@@ -9,7 +9,7 @@ image: thumb.svg
 style: assets/main.css
 script: assets/main.js
 ---
-{% unless site.data.sketches %}<script>location.replace("/interactive/Spanning-Trees-on-Lattice/");</script>{% endunless %}{% comment %} This repository also builds a page of its own, without the site's template; send visitors to the real one. {% endcomment %}
+<script>if (!location.pathname.startsWith("/interactive/")) location.replace("/interactive/Spanning-Trees-on-Lattice/");</script>{% comment %} This repository also builds a page of its own, at /Spanning-Trees-on-Lattice/, without the site template; send its visitors to the real one. {% endcomment %}
 
 <p>A lattice gauge theory is a formulation of quantum field theory in which spacetime is discretized into a grid, or a lattice, allowing gauge fields and particles to interact at discrete points. In this setup, continuous space and time is replaced by a finite set of points connected by links. The particles live on the lattice sites, and the gauge fields that mediate the interaction between the particles reside on the links between the lattice sites.</p>
 <p>Gauge field theories are characterized by 'local gauge invariance', which, in non-technical terms, mean that we can change the gauge fields values on individual links in certain ways without changing the overall physics. This is due to the fact that the physical content of the theory only depends on the value of the plaquette and not the individual links, therefore if we modify the link values while keeping the plaquettes same, it will not alter the physics. Here, plaquettes refer to the smallest closed loops on the lattice, formed by four links that make a square, as shown below</p>
